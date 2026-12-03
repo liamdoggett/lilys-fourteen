@@ -3,11 +3,11 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
+const { readRsvps, writeRsvps } = require("./lib/store");
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST_CODE = process.env.HOST_CODE || "fourteen";
 const PUBLIC = path.resolve(__dirname, "public");
-const DATA = path.resolve(__dirname, "data", "rsvps.json");
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -34,23 +34,6 @@ function sendJson(res, status, obj) {
     "Content-Length": Buffer.byteLength(body),
   });
   res.end(body);
-}
-
-function readRsvps() {
-  try {
-    const parsed = JSON.parse(fs.readFileSync(DATA, "utf8"));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    if (err.code === "ENOENT") return [];
-    throw err;
-  }
-}
-
-function writeRsvps(list) {
-  fs.mkdirSync(path.dirname(DATA), { recursive: true });
-  const tmp = `${DATA}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(list, null, 2));
-  fs.renameSync(tmp, DATA);
 }
 
 function readBody(req) {
@@ -200,7 +183,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
-      const list = readRsvps();
+      const list = await readRsvps();
       const now = new Date().toISOString();
       const { id, name, attending, guests, note } = cleaned.value;
       const index = id ? list.findIndex((item) => item.id === id) : -1;
@@ -231,7 +214,7 @@ const server = http.createServer(async (req, res) => {
         list.push(rsvp);
       }
 
-      writeRsvps(list);
+      await writeRsvps(list);
       sendJson(res, 200, { ok: true, updated, rsvp });
       return;
     }
@@ -241,7 +224,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 401, { error: "That code isn't right." });
         return;
       }
-      sendJson(res, 200, summary(readRsvps()));
+      sendJson(res, 200, summary(await readRsvps()));
       return;
     }
 
@@ -255,8 +238,8 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 400, { error: "That reply wasn't found." });
         return;
       }
-      const next = readRsvps().filter((item) => item.id !== id);
-      writeRsvps(next);
+      const next = (await readRsvps()).filter((item) => item.id !== id);
+      await writeRsvps(next);
       sendJson(res, 200, summary(next));
       return;
     }
@@ -274,6 +257,7 @@ const server = http.createServer(async (req, res) => {
     const page = url.pathname === "/host" ? "/host.html" : url.pathname;
     serveStatic(res, page);
   } catch (err) {
+    console.error("[lily] request failed", err);
     if (res.headersSent) return;
     const status = err.status || 500;
     const error =
@@ -296,9 +280,17 @@ server.on("error", (err) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
+  const { usingBlob } = require("./lib/store");
   console.log(`Lily's Fourteen is ready at http://localhost:${PORT}`);
   for (const url of lanAddresses(PORT)) {
     console.log(`On this Wi-Fi, guests can open ${url}`);
   }
   console.log(`Host list code: ${HOST_CODE}`);
+  console.log(
+    usingBlob()
+      ? "RSVP storage: Vercel Blob"
+      : process.env.VERCEL
+        ? "RSVP storage: /tmp (set BLOB_READ_WRITE_TOKEN for durable saves)"
+        : "RSVP storage: local data/rsvps.json"
+  );
 });
