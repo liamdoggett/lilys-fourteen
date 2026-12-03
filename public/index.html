@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lily's Fourteen</title>
+  <meta name="description" content="Lily's fourteenth birthday. January 9, 2027, 3:00pm to 6:00pm at Doggett House.">
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff2d95' d='M16 28C6 20 3 14 6 9c3-4 8-3 10 2 2-5 7-6 10-2 3 5 0 11-10 19z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="gem-layer" id="gems" aria-hidden="true"></div>
+    <header class="invite">
+      <p class="tagline">Yummy Food, Fun Games, Bedazzling Journals, and Music!</p>
+      <h1>
+        <span class="line-lily">Lily's</span>
+        <span class="line-fourteen">Fourteen!</span>
+      </h1>
+      <div class="details">
+        <p class="date" aria-label="January 9, 2027">01/09/2027</p>
+        <p class="time" aria-label="3:00 to 6:00 in the afternoon">3:00pm-6:00pm</p>
+        <hr class="rule">
+        <a class="place" href="https://maps.google.com/?q=1152+Old+Cherry+Hill+Road,+Moncks+Corner,+SC+29461" target="_blank" rel="noopener noreferrer">
+          <span>Doggett House</span>
+          <span>1152 Old Cherry Hill Road</span>
+          <span>Moncks Corner, SC 29461</span>
+        </a>
+      </div>
+      <a class="reply-jump" href="#reply">Reply <span>↓</span></a>
+    </header>
+  </div>
+
+  <section class="reply" id="reply" aria-labelledby="reply-title">
+    <div id="reply-intro">
+      <p class="kicker">kindly reply</p>
+      <h2 id="reply-title">Will you come?</h2>
+      <p class="lede">So we know how many journals to bedazzle.</p>
+    </div>
+
+    <form id="rsvp-form">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </div>
+
+      <fieldset class="choices">
+        <legend>Can you make it?</legend>
+        <label class="choice">
+          <input type="radio" name="attending" value="yes" required>
+          I'll be there
+        </label>
+        <label class="choice">
+          <input type="radio" name="attending" value="no">
+          Can't make it
+        </label>
+      </fieldset>
+
+      <div class="field" id="party-field" hidden>
+        <label id="party-label">How many people, including you?</label>
+        <div class="stepper">
+          <button type="button" id="fewer" aria-label="Fewer people">−</button>
+          <span id="party-count">Just me</span>
+          <button type="button" id="more" aria-label="More people">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="note">A note for Lily</label>
+        <textarea id="note" name="note" maxlength="240" rows="2" placeholder="Song request, journal color, allergies…"></textarea>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert"></p>
+      <button class="send" type="submit">Send my reply</button>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <h2 id="thanks-title"></h2>
+      <p id="thanks-copy"></p>
+      <button class="text-button" type="button" id="change">Change my reply</button>
+    </div>
+  </section>
+
+  <footer>
+    <a href="/host">Host list</a>
+  </footer>
+
+  <script src="/gems.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

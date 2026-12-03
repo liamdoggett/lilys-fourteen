@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host list · Lily's Fourteen</title>
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff2d95' d='M16 28C6 20 3 14 6 9c3-4 8-3 10 2 2-5 7-6 10-2 3 5 0 11-10 19z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="stage stage-host">
+    <div class="gem-layer" id="gems" aria-hidden="true"></div>
+    <div class="invite">
+      <p class="tagline">Lily's Fourteen</p>
+      <h1 class="host-title">Who's coming</h1>
+    </div>
+  </header>
+
+  <form class="gate" id="gate">
+    <p class="lede">Replies stay off the invitation.</p>
+    <div class="field">
+      <label for="code">Host code</label>
+      <input id="code" name="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    </div>
+    <p id="gate-error" class="form-error" role="alert"></p>
+    <button type="submit">Show the list</button>
+  </form>
+
+  <section class="list-wrap" id="list-wrap" hidden aria-live="polite">
+    <ul class="tally" id="tally"></ul>
+    <div class="toolbar">
+      <button class="refresh" type="button" id="refresh">Refresh</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <footer>
+    <a href="/">Back to the invitation</a>
+  </footer>
+
+  <script src="/gems.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>
