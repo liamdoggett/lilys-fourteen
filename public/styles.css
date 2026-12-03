@@ -126,7 +126,7 @@ h1 {
   font-family: var(--script);
   font-weight: 400;
   font-size: clamp(4.2rem, 12vw, 7.8rem);
-  line-height: 1.14;
+  line-height: 0.88;
   letter-spacing: 0;
   overflow: visible;
   transform: translateX(0.14em) rotate(-1.2deg);
@@ -135,12 +135,12 @@ h1 {
 h1 span { display: block; }
 
 .line-lily {
-  padding-bottom: 0.18em;
+  padding-bottom: 0;
 }
 
 .line-fourteen {
   font-size: 1.08em;
-  margin-top: 0.28em;
+  margin-top: -0.12em;
 }
 
 .host-title {
@@ -561,7 +561,7 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .stage { padding: 5vh 1.15rem 2.4rem; }
   .gem.hide-sm { display: none; }
-  .gem { width: calc(var(--size) * 0.68); }
+  .gem { width: calc(var(--size) * 0.58); }
   .tagline {
     margin-top: 0.85rem;
     max-width: 18.5rem;
@@ -570,10 +570,10 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
   h1 {
     margin-top: 1.45rem;
     font-size: clamp(3.4rem, 16.5vw, 4.6rem);
-    line-height: 1.12;
+    line-height: 0.9;
     transform: translateX(0.1em) rotate(-1deg);
   }
-  .line-fourteen { margin-top: 0.36em; }
+  .line-fourteen { margin-top: -0.08em; }
   .details {
     align-self: flex-end;
     text-align: right;
