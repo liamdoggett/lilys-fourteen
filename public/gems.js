@@ -15,6 +15,13 @@ const GEM_DEFS = `
   </defs>
 </svg>`;
 
+const SPARKLES = `
+    <g class="spark" opacity="0">
+      <path d="M50 18 L52.4 28 L62 30.4 L52.4 32.8 L50 42.8 L47.6 32.8 L38 30.4 L47.6 28 Z" fill="#fff"/>
+    </g>
+    <circle class="spark" cx="72" cy="40" r="2.2" fill="#fff" opacity="0"/>
+    <circle class="spark" cx="30" cy="58" r="1.7" fill="#fff" opacity="0"/>`;
+
 const GEM_SHAPES = {
   round: `
     <circle cx="50" cy="50" r="42" fill="currentColor"/>
@@ -25,7 +32,8 @@ const GEM_SHAPES = {
     <polygon points="90,50 66,34 56,50 66,66" fill="#000" opacity=".16"/>
     <circle cx="50" cy="50" r="11" fill="#fff" opacity=".22"/>
     <ellipse class="glint" cx="36" cy="30" rx="11" ry="6.5" fill="#fff" transform="rotate(-28 36 30)"/>
-    <circle class="glint" cx="68" cy="62" r="2.4" fill="#fff" opacity=".85"/>`,
+    <circle class="glint" cx="68" cy="62" r="2.4" fill="#fff" opacity=".85"/>
+    ${SPARKLES}`,
   square: `
     <polygon points="24,8 76,8 92,24 92,76 76,92 24,92 8,76 8,24" fill="currentColor"/>
     <polygon points="24,8 76,8 92,24 92,76 76,92 24,92 8,76 8,24" fill="url(#gem-gloss)"/>
@@ -34,36 +42,42 @@ const GEM_SHAPES = {
     <polygon points="76,8 92,24 66,34" fill="#fff" opacity=".35"/>
     <polygon points="8,76 34,66 24,92" fill="#000" opacity=".18"/>
     <polygon points="76,92 66,66 92,76" fill="#000" opacity=".24"/>
-    <ellipse class="glint" cx="32" cy="26" rx="10" ry="5.5" fill="#fff" transform="rotate(-18 32 26)"/>`,
+    <ellipse class="glint" cx="32" cy="26" rx="10" ry="5.5" fill="#fff" transform="rotate(-18 32 26)"/>
+    ${SPARKLES}`,
   heart: `
     <path d="M50 88 C18 64 8 46 16 32 C24 18 40 20 50 34 C60 20 76 18 84 32 C92 46 82 64 50 88Z" fill="currentColor"/>
     <path d="M50 88 C18 64 8 46 16 32 C24 18 40 20 50 34 C60 20 76 18 84 32 C92 46 82 64 50 88Z" fill="url(#gem-gloss)"/>
     <path d="M50 36 C40 24 24 26 21 38 C19 48 30 56 50 70 C38 54 34 46 39 38 C43 32 48 32 50 36Z" fill="#fff" opacity=".38"/>
-    <ellipse class="glint" cx="30" cy="34" rx="7" ry="4.5" fill="#fff" transform="rotate(-28 30 34)"/>`,
+    <ellipse class="glint" cx="30" cy="34" rx="7" ry="4.5" fill="#fff" transform="rotate(-28 30 34)"/>
+    ${SPARKLES}`,
   star: `
     <polygon points="50,4 61.5,36.5 96,36.5 68,57.5 78.5,92 50,72 21.5,92 32,57.5 4,36.5 38.5,36.5" fill="currentColor"/>
     <polygon points="50,4 61.5,36.5 96,36.5 68,57.5 78.5,92 50,72 21.5,92 32,57.5 4,36.5 38.5,36.5" fill="url(#gem-gloss)"/>
     <polygon points="50,24 57,42 76,42 61,54 67,72 50,61 33,72 39,54 24,42 43,42" fill="#fff" opacity=".32"/>
-    <ellipse class="glint" cx="38" cy="32" rx="7" ry="4" fill="#fff" transform="rotate(-24 38 32)"/>`,
+    <ellipse class="glint" cx="38" cy="32" rx="7" ry="4" fill="#fff" transform="rotate(-24 38 32)"/>
+    ${SPARKLES}`,
   marquise: `
     <path d="M50 5 C76 28 90 50 50 95 C10 72 10 28 50 5Z" fill="currentColor"/>
     <path d="M50 5 C76 28 90 50 50 95 C10 72 10 28 50 5Z" fill="url(#gem-gloss)"/>
     <path d="M50 12 L50 88" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
     <path d="M28 50 C36 34 44 22 50 12 C44 30 36 42 28 50Z" fill="#fff" opacity=".35"/>
-    <ellipse class="glint" cx="38" cy="32" rx="7" ry="4" fill="#fff" transform="rotate(-36 38 32)"/>`,
+    <ellipse class="glint" cx="38" cy="32" rx="7" ry="4" fill="#fff" transform="rotate(-36 38 32)"/>
+    ${SPARKLES}`,
   triangle: `
     <polygon points="50,8 94,88 6,88" fill="currentColor"/>
     <polygon points="50,8 94,88 6,88" fill="url(#gem-gloss)"/>
     <polygon points="50,36 74,82 26,82" fill="#fff" opacity=".18"/>
     <polygon points="50,8 50,36 26,82 6,88" fill="#fff" opacity=".22"/>
     <polygon points="50,8 74,40 94,88" fill="#000" opacity=".12"/>
-    <ellipse class="glint" cx="40" cy="30" rx="8" ry="4.5" fill="#fff" transform="rotate(-18 40 30)"/>`,
+    <ellipse class="glint" cx="40" cy="30" rx="8" ry="4.5" fill="#fff" transform="rotate(-18 40 30)"/>
+    ${SPARKLES}`,
   oval: `
     <ellipse cx="50" cy="50" rx="28" ry="44" fill="currentColor"/>
     <ellipse cx="50" cy="50" rx="28" ry="44" fill="url(#gem-gloss)"/>
     <ellipse cx="42" cy="34" rx="10" ry="16" fill="#fff" opacity=".28"/>
     <ellipse class="glint" cx="38" cy="28" rx="7" ry="4" fill="#fff" transform="rotate(-24 38 28)"/>
-    <circle class="glint" cx="62" cy="68" r="2.2" fill="#fff" opacity=".8"/>`,
+    <circle class="glint" cx="62" cy="68" r="2.2" fill="#fff" opacity=".8"/>
+    ${SPARKLES}`,
 };
 
 const LAYOUTS = {
@@ -84,37 +98,37 @@ const LAYOUTS = {
     { type: "heart", color: "#f472b6", x: "-2%", y: "22%", size: 38, rot: "-12deg" },
     { type: "triangle", color: "#a3e635", x: "16%", y: "26%", size: 32, rot: "20deg" },
     { type: "marquise", color: "#22d3ee", x: "-4%", y: "32%", size: 42, rot: "-28deg" },
-    { type: "round", color: "#f59e0b", x: "22%", y: "34%", size: 28 },
+    { type: "round", color: "#f59e0b", x: "22%", y: "34%", size: 28, hide: true },
     { type: "square", color: "#818cf8", x: "78%", y: "28%", size: 36, rot: "6deg" },
     { type: "triangle", color: "#34d399", x: "91%", y: "30%", size: 40, rot: "12deg" },
     { type: "star", color: "#fb923c", x: "4%", y: "40%", size: 34, rot: "16deg" },
     { type: "square", color: "#6d5efc", x: "88%", y: "38%", size: 48 },
     { type: "round", color: "#fbbf24", x: "1%", y: "46%", size: 38 },
-    { type: "oval", color: "#2dd4bf", x: "20%", y: "44%", size: 30, rot: "-8deg" },
+    { type: "oval", color: "#2dd4bf", x: "20%", y: "44%", size: 30, rot: "-8deg", hide: true },
     { type: "heart", color: "#f472b6", x: "-3%", y: "52%", size: 40, rot: "-8deg" },
     { type: "round", color: "#4ade80", x: "82%", y: "46%", size: 46 },
-    { type: "star", color: "#fde047", x: "70%", y: "40%", size: 30, rot: "22deg" },
+    { type: "star", color: "#fde047", x: "70%", y: "40%", size: 30, rot: "22deg", hide: true },
     { type: "marquise", color: "#e879f9", x: "94%", y: "48%", size: 38, rot: "36deg" },
     { type: "oval", color: "#a78bfa", x: "10%", y: "52%", size: 36, rot: "-16deg" },
-    { type: "triangle", color: "#06b6d4", x: "28%", y: "54%", size: 28, rot: "-6deg" },
+    { type: "triangle", color: "#06b6d4", x: "28%", y: "54%", size: 28, rot: "-6deg", hide: true },
     { type: "heart", color: "#ff2d95", x: "86%", y: "56%", size: 56, rot: "8deg" },
     { type: "round", color: "#7dd3fc", x: "-2%", y: "60%", size: 58 },
-    { type: "square", color: "#60a5fa", x: "16%", y: "62%", size: 32, rot: "8deg" },
+    { type: "square", color: "#60a5fa", x: "16%", y: "62%", size: 32, rot: "8deg", hide: true },
     { type: "star", color: "#f97316", x: "74%", y: "58%", size: 34, rot: "-20deg" },
-    { type: "round", color: "#be123c", x: "64%", y: "52%", size: 26 },
+    { type: "round", color: "#be123c", x: "64%", y: "52%", size: 26, hide: true },
     { type: "marquise", color: "#2dd4bf", x: "94%", y: "64%", size: 44, rot: "40deg" },
     { type: "star", color: "#e879f9", x: "6%", y: "68%", size: 42, rot: "-12deg" },
-    { type: "oval", color: "#fcd34d", x: "22%", y: "70%", size: 34, rot: "12deg" },
-    { type: "heart", color: "#fb7185", x: "38%", y: "66%", size: 30, rot: "4deg" },
-    { type: "round", color: "#fb923c", x: "52%", y: "72%", size: 32 },
-    { type: "triangle", color: "#f43f5e", x: "68%", y: "66%", size: 36, rot: "-14deg" },
+    { type: "oval", color: "#fcd34d", x: "22%", y: "70%", size: 34, rot: "12deg", hide: true },
+    { type: "heart", color: "#fb7185", x: "38%", y: "66%", size: 30, rot: "4deg", hide: true },
+    { type: "round", color: "#fb923c", x: "52%", y: "72%", size: 32, hide: true },
+    { type: "triangle", color: "#f43f5e", x: "68%", y: "66%", size: 36, rot: "-14deg", hide: true },
     { type: "square", color: "#8b5cf6", x: "80%", y: "72%", size: 34, rot: "-4deg" },
     { type: "round", color: "#84cc16", x: "-4%", y: "78%", size: 54 },
     { type: "star", color: "#38bdf8", x: "14%", y: "76%", size: 30, rot: "10deg" },
     { type: "heart", color: "#ec4899", x: "10%", y: "84%", size: 38, rot: "14deg" },
-    { type: "marquise", color: "#a855f7", x: "30%", y: "80%", size: 32, rot: "-22deg" },
-    { type: "oval", color: "#38bdf8", x: "46%", y: "84%", size: 40, rot: "8deg" },
-    { type: "round", color: "#ef4444", x: "58%", y: "78%", size: 28 },
+    { type: "marquise", color: "#a855f7", x: "30%", y: "80%", size: 32, rot: "-22deg", hide: true },
+    { type: "oval", color: "#38bdf8", x: "46%", y: "84%", size: 40, rot: "8deg", hide: true },
+    { type: "round", color: "#ef4444", x: "58%", y: "78%", size: 28, hide: true },
     { type: "triangle", color: "#10b981", x: "72%", y: "82%", size: 34, rot: "16deg" },
     { type: "square", color: "#4f46e5", x: "2%", y: "90%", size: 42 },
     { type: "star", color: "#a3e635", x: "24%", y: "92%", size: 34, rot: "6deg" },
@@ -150,8 +164,12 @@ function mountGems(id, layout) {
   root.innerHTML = GEM_DEFS + gems
     .map((gem, index) => {
       const shape = GEM_SHAPES[gem.type] || GEM_SHAPES.round;
-      const delay = `${(index * 0.37) % 3.2}s`;
-      return `<span class="gem${gem.hide ? " hide-sm" : ""}" style="left:${gem.x};top:${gem.y};--rot:${gem.rot || "0deg"};--size:${gem.size}px;color:${gem.color};animation-delay:${delay}"><svg viewBox="0 0 100 100" aria-hidden="true">${shape}</svg></span>`;
+      const delay = `${(index * 0.29) % 2.8}s`;
+      const bob = `${(3.6 + (index % 7) * 0.35).toFixed(2)}s`;
+      const spark = `${(1.8 + (index % 5) * 0.28).toFixed(2)}s`;
+      const flash = `${(2.4 + (index % 6) * 0.4).toFixed(2)}s`;
+      const sparkDelay = `${((index * 0.47) % 2.6).toFixed(2)}s`;
+      return `<span class="gem${gem.hide ? " hide-sm" : ""}" style="left:${gem.x};top:${gem.y};--rot:${gem.rot || "0deg"};--size:${gem.size}px;--bob:${bob};--spark:${spark};--flash:${flash};color:${gem.color};animation-delay:${delay}"><svg viewBox="0 0 100 100" aria-hidden="true" style="--spark:${spark};--flash:${flash}">${shape.replaceAll('class="glint"', `class="glint" style="animation-delay:${delay}"`).replaceAll('class="spark"', `class="spark" style="animation-delay:${sparkDelay}"`)}</svg></span>`;
     })
     .join("");
 }
